@@ -1,20 +1,28 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import ListUsers from './src/screens/ListUsers';
+import UserForm from './src/screens/UserForm';
 
-export default function App() {
+//Luiza Gomes dos Santos
+
+const Stack = createNativeStackNavigator();
+
+export default function App(){
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="ListUsers">
+        <Stack.Screen 
+          name="ListUsers" 
+          component={ListUsers} 
+          options={{ title: 'Usuários', headerStyle:{backgroundColor:'#f8bbd0'}, headerTintColor:'#880e4f' }}
+        />
+        <Stack.Screen 
+          name="UserForm" 
+          component={UserForm} 
+          options={{ title: 'Cadastrar / Editar', headerStyle:{backgroundColor:'#f8bbd0'}, headerTintColor:'#880e4f' }}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
